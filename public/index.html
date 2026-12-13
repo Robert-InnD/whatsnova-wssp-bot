@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6751f4">
+  <link rel="icon" type="image/svg+xml" href="whatsnova-mark.svg">
+  <title>WhatsNova · WhatsApp CRM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <div id="authOverlay" class="auth-overlay" hidden>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark"><img src="whatsnova-mark.svg" alt="" width="34" height="34"></div>
+        <div><strong>WhatsNova</strong><span>Acceso local seguro</span></div>
+      </div>
+      <h2 id="authTitle">Iniciar sesión</h2>
+      <p id="authSubtitle">Ingresa con tu cuenta para acceder al panel.</p>
+      <form id="authForm" class="auth-form">
+        <label id="authDisplayNameWrap" hidden>Nombre visible
+          <input id="authDisplayName" type="text" maxlength="80" placeholder="Ej. Robert Abanto" autocomplete="name">
+        </label>
+        <label>Usuario
+          <input id="authUsername" type="text" required minlength="3" maxlength="40" placeholder="admin" autocomplete="username">
+        </label>
+        <label>Contraseña
+          <input id="authPassword" type="password" required minlength="8" maxlength="128" placeholder="Mínimo 8 caracteres" autocomplete="current-password">
+        </label>
+        <p id="authError" class="auth-error" hidden></p>
+        <button type="submit" class="primary-button auth-submit" id="authSubmitButton">Entrar</button>
+      </form>
+      <p class="auth-hint">Tus credenciales se guardan localmente con hash seguro (<code>scrypt</code>) y protección por roles.</p>
+    </div>
+  </div>
+  <div class="crm-shell">
+    <aside class="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark"><img src="whatsnova-mark.svg" alt="" width="32" height="32"></div>
+        <div>
+          <strong>WhatsNova</strong>
+          <span>WhatsApp CRM</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-item active" aria-current="page" data-view-target="home"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V20h13V9.5M9.5 20v-5.5h5V20"/></svg></span> Inicio</button>
+        <button class="nav-item" data-view-target="inbox"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4.5h16v11H4zM4 15.5h4l1.5 2h5l1.5-2h4"/></svg></span> Bandeja <b id="navConversationCount">0</b></button>
+        <button class="nav-item" data-view-target="business"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3.5 10 8.5-6 8.5 6M6.5 9v10h11V9M10 19v-5h4v5"/></svg></span> Mi negocio</button>
+        <button class="nav-item" data-view-target="campaigns"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 11 7-7h8v8l-7 7z"/><circle cx="16" cy="8" r="1"/></svg></span> Promociones</button>
+        <button class="nav-item" data-view-target="media"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5h11.5A2.5 2.5 0 0 1 19 7v13H7.5A2.5 2.5 0 0 1 5 17.5zM5 17.5A2.5 2.5 0 0 1 7.5 15H19M9 8h6M9 11h5"/></svg></span> Biblioteca</button>
+        <button class="nav-item" data-role="admin" data-view-target="admin"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5.5h14v10H9l-4 3zM8 9h8M8 12h5"/></svg></span> Asistente admin</button>
+        <button class="nav-item" data-role="admin" data-view-target="users"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M16 7.5a2.5 2.5 0 1 1 0 5M18 14c2 .6 3 2.1 3 4.5"/></svg></span> Usuarios y roles</button>
+        <button class="nav-item" data-role="admin" data-view-target="settings"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M18 6l-1.4 1.4M7.4 16.6 6 18"/><circle cx="12" cy="12" r="4"/></svg></span> Automatización</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="ai-mini-status">
+          <span class="live-dot"></span>
+          <div><small>Asistente IA</small><strong id="sidebarAiState">Verificando…</strong></div>
+        </div>
+        <div class="sidebar-user" id="sidebarUserCard" hidden>
+          <div>
+            <strong id="sidebarUserName">—</strong>
+            <small id="sidebarUserRole">—</small>
+          </div>
+          <button type="button" class="sidebar-logout" id="logoutButton" title="Cerrar sesión">Salir</button>
+        </div>
+        <p class="local-note">Tus conversaciones y archivos se guardan solo en este equipo.</p>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="viewKicker">PANEL PRINCIPAL</p>
+          <h1 id="viewTitle">Inicio y conexiones</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="mode-switch-pill" role="group" aria-label="Modo de operación">
+            <button type="button" class="mode-btn" data-mode="ai_bot" id="topbarModeBot">IA Chat BOT</button>
+            <button type="button" class="mode-btn" data-mode="crm" id="topbarModeCrm">Modo CRM</button>
+          </div>
+          <button class="connection-pill" id="connectionBadge" title="Estado de WhatsApp (clic para ver QR)"><span class="status-dot"></span><span id="connectionText">Conectando</span></button>
+          <a class="icon-button" id="exportBackupButton" data-role="admin" href="/api/crm/export" download title="Descargar respaldo JSON" aria-label="Descargar respaldo JSON">⬇</a>
+          <button class="icon-button" id="soundToggle" title="Sonido de notificaciones (activado)" aria-label="Alternar sonido">🔔</button>
+          <button class="icon-button" id="refreshButton" title="Actualizar datos" aria-label="Actualizar datos">↻</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="home-hero">
+          <div>
+            <p class="section-label">ESTADO GENERAL</p>
+            <h2>Centro de conexiones de WhatsNova</h2>
+            <p>Verifica al iniciar que <strong>WhatsApp</strong> y tu <strong>IA ChatGPT</strong> estén conectados, y elige cómo quieres operar hoy.</p>
+          </div>
+          <button type="button" class="secondary-button" id="homeCheckAllButton">↻ Verificar conexiones</button>
+        </div>
+
+        <div class="home-connections-grid">
+          <article class="home-conn-card" id="homeWaCard">
+            <div class="home-conn-head">
+              <div class="home-conn-icon wa">WA</div>
+              <div>
+                <p class="section-label">CANAL DE MENSAJERÍA</p>
+                <h3>WhatsApp Web</h3>
+              </div>
+              <span class="conn-state-pill" id="homeWaBadge">Verificando…</span>
+            </div>
+            <p class="home-conn-detail" id="homeWaDetail">Comprobando sesión local de WhatsApp…</p>
+            <div class="home-conn-actions">
+              <button type="button" class="primary-button btn-sm" id="homeWaQrButton" data-role="admin" hidden>Ver código QR</button>
+              <button type="button" class="secondary-button btn-sm" id="homeWaReconnectButton" data-role="admin">Conectar / Reintentar</button>
+            </div>
+          </article>
+
+          <article class="home-conn-card" id="homeAiCard">
+            <div class="home-conn-head">
+              <div class="home-conn-icon ai">AI</div>
+              <div>
+                <p class="section-label">INTELIGENCIA ARTIFICIAL</p>
+                <h3>IA ChatGPT</h3>
+              </div>
+              <span class="conn-state-pill" id="homeAiBadge">Verificando…</span>
+            </div>
+            <p class="home-conn-detail" id="homeAiDetail">Comprobando proveedor y modelo configurado…</p>
+            <div class="home-conn-actions">
+              <button type="button" class="primary-button btn-sm" id="homeAiTestButton" data-role="admin">Probar conexión</button>
+              <button type="button" class="secondary-button btn-sm" id="homeAiLoginButton" data-role="admin">Conectar / Renovar sesión</button>
+              <button type="button" class="ghost-button btn-sm" id="homeAiConfigButton" data-role="admin">Configurar</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="home-mode-section">
+          <div class="home-mode-head">
+            <p class="section-label">MODO DE OPERACIÓN</p>
+            <h3>Elige cómo trabaja WhatsNova</h3>
+          </div>
+          <div class="home-mode-grid">
+            <button type="button" class="mode-card" data-mode="ai_bot" id="homeModeBotCard">
+              <span class="mode-card-tag">AUTOMATIZADO</span>
+              <strong>Modo IA Chat BOT</strong>
+              <small>La IA responde automáticamente a tus clientes, envía archivos de biblioteca y usa la ficha del negocio y promociones activas.</small>
+            </button>
+            <button type="button" class="mode-card" data-mode="crm" id="homeModeCrmCard">
+              <span class="mode-card-tag">MANUAL</span>
+              <strong>Modo CRM</strong>
+              <small>Pausa las respuestas automáticas globales para que tu equipo atienda, organice y dé seguimiento manual desde la bandeja.</small>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-inbox">
+        <div class="metric-row">
+          <article class="metric-card"><span>CONTACTOS</span><strong id="metricContacts">0</strong><small>conversaciones registradas</small></article>
+          <article class="metric-card"><span>MENSAJES</span><strong id="metricMessages">0</strong><small>historial local</small></article>
+          <article class="metric-card"><span>RECIBIDOS</span><strong id="metricIncoming">0</strong><small>desde WhatsApp</small></article>
+          <article class="metric-card accent"><span>IA</span><strong id="metricAi">Activa</strong><small>respuestas automáticas</small></article>
+        </div>
+
+        <!-- Banner de alerta de código QR (se muestra si WhatsApp requiere vincularse) -->
+        <div id="qrAlertBanner" class="qr-alert-banner" hidden>
+          <span class="pulse-icon">📱</span>
+          <div>
+            <strong>WhatsApp requiere vinculación</strong>
+            <p>Escanea el código QR desde tu teléfono para activar el bot y responder mensajes.</p>
+          </div>
+          <button type="button" class="primary-button btn-sm" id="btnOpenQrModal">Ver código QR</button>
+        </div>
+
+        <div class="inbox-layout">
+          <aside class="conversation-list-panel">
+            <div class="panel-heading">
+              <div><h2>Conversaciones</h2><span id="conversationCount">0 contactos</span></div>
+              <button class="round-add" id="newConversationButton" title="Nuevo mensaje">+</button>
+            </div>
+            <div class="conversation-filter-bar">
+              <button class="filter-chip active" data-filter="all">Todas</button>
+              <button class="filter-chip" data-filter="clients">Clientes</button>
+              <button class="filter-chip" data-filter="ai">Con IA</button>
+              <button class="filter-chip" data-filter="follow_up">Seguimiento</button>
+              <button class="filter-chip" data-filter="paused">IA pausada</button>
+            </div>
+            <label class="search-box"><span>⌕</span><input id="conversationSearch" type="search" placeholder="Buscar conversación"></label>
+            <div class="conversation-list" id="conversationList"><div class="empty-list">Aún no hay conversaciones.</div></div>
+          </aside>
+
+          <section class="chat-panel">
+            <div class="chat-header" id="chatHeader">
+              <div class="contact-avatar large" id="chatAvatar">?</div>
+              <div><h2 id="chatContactName">Selecciona una conversación</h2><p id="chatContactMeta">El historial aparecerá aquí</p></div>
+              <div class="chat-header-actions">
+                <button class="ghost-button" id="toggleContactAiButton" type="button" disabled title="Pausar o reanudar respuestas automáticas para este contacto">Pausar IA</button>
+                <button class="ghost-button" id="editContactNameButton" type="button" disabled>Editar nombre</button>
+                <button class="ghost-button" id="copyContactButton" title="Copiar contacto" disabled>Copiar</button>
+                <button class="ghost-button" id="toggleInspectorButton" type="button" title="Mostrar u ocultar detalles del contacto">Info contacto</button>
+              </div>
+            </div>
+            <div class="message-thread" id="messageThread">
+              <div class="empty-chat"><div class="empty-illustration">☏</div><h3>Tu bandeja está lista</h3><p>Selecciona una conversación o inicia una nueva para responder desde el panel.</p></div>
+            </div>
+            
+            <!-- Barra de respuestas rápidas frecuentes -->
+            <div class="quick-chips-bar" id="quickChipsBar">
+              <span class="chips-label">Respuestas rápidas:</span>
+              <button type="button" class="quick-chip" data-insert="¡Hola! Gracias por escribirnos. ¿En qué podemos ayudarte hoy?">👋 Saludo</button>
+              <button type="button" class="quick-chip" data-insert="Nuestros horarios de atención son de Lunes a Viernes de 9:00 a. m. a 6:00 p. m.">⏰ Horarios</button>
+              <button type="button" class="quick-chip" data-insert="Aceptamos transferencias bancarias, Yape, Plin y tarjetas de crédito/débito.">💳 Medios de pago</button>
+              <button type="button" class="quick-chip" data-insert="Te comparto nuestras promociones y cursos disponibles actualmente. ¿Te gustaría recibir más detalles?">🏷️ Promociones</button>
+              <button type="button" class="quick-chip" data-insert="Un asesor se pondrá en contacto contigo en breve para brindarte atención personalizada.">👤 Asesor humano</button>
+            </div>
+
+            <form class="composer" id="composerForm">
+              <label class="composer-recipient" id="recipientWrap"><span>Para</span><input id="composerRecipient" type="text" placeholder="Número o contacto (ej: 51999999999)" autocomplete="off"></label>
+              <div class="attachment-preview" id="attachmentPreview" hidden><span id="attachmentName"></span><button type="button" id="removeAttachment" aria-label="Quitar archivo adjunto">×</button></div>
+              <div class="composer-input">
+                <button type="button" class="attach-button" id="attachMediaButton" title="Compartir archivo o promoción">📎</button>
+                <textarea id="composerMessage" rows="1" placeholder="Escribe una respuesta… (Enter para enviar, Shift+Enter para salto de línea)" disabled></textarea>
+                <button class="send-button" id="sendButton" type="submit" disabled title="Enviar mensaje">↑</button>
+              </div>
+              <p class="composer-note">Las respuestas enviadas se guardan en el historial del contacto.</p>
+            </form>
+          </section>
+
+          <aside class="contact-inspector">
+            <div class="inspector-section">
+              <p class="section-label">CONTACTO</p>
+              <div class="inspector-profile"><div class="contact-avatar xl" id="inspectorAvatar">?</div><h3 id="inspectorName">Sin contacto</h3><p id="inspectorContact">—</p></div>
+              <dl class="contact-facts"><div><dt>Mensajes</dt><dd id="inspectorMessageCount">—</dd></div><div><dt>Canal</dt><dd>WhatsApp</dd></div></dl>
+              <label class="inspector-status-control" for="contactStatusSelect">
+                <span>Estado del contacto</span>
+                <select id="contactStatusSelect" disabled>
+                  <option value="new">Nuevo</option>
+                  <option value="follow_up">En seguimiento</option>
+                  <option value="closed">Cerrado</option>
+                </select>
+              </label>
+            </div>
+            <div class="inspector-section">
+              <p class="section-label">ACCESOS RÁPIDOS</p>
+              <button class="quick-action" data-quick-message="¡Hola! Gracias por escribirnos. ¿Cómo podemos ayudarte?">Saludo inicial <span>↗</span></button>
+              <button class="quick-action" data-quick-message="Te compartimos nuestras promociones vigentes. ¿Qué producto o servicio te interesa?">Promociones <span>↗</span></button>
+              <button class="quick-action" data-quick-message="Con gusto te ayudamos. ¿Podrías brindarnos más detalles?">Solicitar detalles <span>↗</span></button>
+            </div>
+            <div class="inspector-section">
+              <p class="section-label">ENVIAR PROMOCIÓN</p>
+              <div class="send-promo-box">
+                <select id="quickPromoSelect"><option value="">Selecciona una promoción…</option></select>
+                <button type="button" class="secondary-button btn-sm" id="btnSendPromoToChat" disabled>Insertar en chat</button>
+              </div>
+            </div>
+            <div class="inspector-section bot-health"><span class="status-dot" id="proxyDot"></span><div><strong id="proxyState">IA Asistente</strong><p id="proxyDetail">Comprobando conexión…</p></div></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-business">
+        <div class="content-heading">
+          <div>
+            <p class="eyebrow">FICHA COMERCIAL</p>
+            <h2>La información de tu negocio</h2>
+            <p>Estos datos alimentan automáticamente la memoria del asistente IA para responder con precisión.</p>
+          </div>
+          <div class="heading-tags">
+            <span class="context-pill" id="aiContextPill">🧠 Memoria IA: <strong id="aiContextWordCount">0</strong> palabras</span>
+            <span class="save-state" id="businessSaveState">Sin cambios</span>
+          </div>
+        </div>
+
+        <div class="template-prefill-bar">
+          <span class="template-label">Cargar plantilla rápida:</span>
+          <button type="button" class="template-chip" data-template="academy">🎓 Academia / Preuniversitario</button>
+          <button type="button" class="template-chip" data-template="cafe">☕ Cafetería / Restaurante</button>
+          <button type="button" class="template-chip" data-template="store">🛍️ Tienda / Ecommerce</button>
+          <button type="button" class="template-chip" data-template="services">💼 Servicios Profesionales</button>
+        </div>
+
+        <form class="business-layout" id="businessForm">
+          <article class="form-card business-identity-card">
+            <div class="business-badge" id="businessInitial">N</div>
+            <p class="section-label">IDENTIDAD</p>
+            <label>Nombre del negocio<input id="businessName" name="name" type="text" placeholder="Ej. Café Aurora"></label>
+            <label>Rubro / categoría<input id="businessCategory" name="category" type="text" placeholder="Ej. Cafetería de especialidad"></label>
+            <label>Descripción<textarea id="businessDescription" name="description" rows="6" placeholder="Cuéntale a tus clientes qué ofreces y qué te hace diferente."></textarea></label>
+          </article>
+          <article class="form-card contact-form-card">
+            <p class="section-label">DATOS DE CONTACTO</p>
+            <div class="form-two-columns"><label>Teléfono<input id="businessPhone" name="phone" type="text" placeholder="+51 …"></label><label>Correo<input id="businessEmail" name="email" type="email" placeholder="hola@negocio.com"></label></div>
+            <label>Dirección<input id="businessAddress" name="address" type="text" placeholder="Dirección o zona de atención"></label>
+            <label>Sitio web / catálogo<input id="businessWebsite" name="website" type="url" placeholder="https://…"></label>
+            <label>Horario de atención<textarea id="businessHours" name="hours" rows="3" placeholder="Lun–Vie, 9:00 a. m. – 6:00 p. m."></textarea></label>
+            <div class="form-footer"><span>Se guarda localmente.</span><button class="primary-button" type="submit">Guardar información</button></div>
+          </article>
+        </form>
+      </section>
+
+      <section class="view" id="view-campaigns">
+        <div class="content-heading"><div><p class="eyebrow">CAMPAÑAS ACTIVAS</p><h2>Promociones para tus clientes</h2><p>Las promociones activas quedan disponibles para que el asistente las comunique.</p></div><button class="primary-button" id="openPromotionForm">+ Nueva promoción</button></div>
+        <div class="promotion-form-card" id="promotionFormCard" hidden>
+          <form id="promotionForm"><div class="form-card-inner"><div><p class="section-label">NUEVA PROMOCIÓN</p><label>Título<input id="promotionTitle" required type="text" placeholder="Ej. 20% de descuento este fin de semana"></label><label>Descripción<textarea id="promotionDescription" rows="3" placeholder="Detalles, condiciones y productos incluidos."></textarea></label><div class="form-two-columns"><label>Código promocional<input id="promotionCode" type="text" placeholder="EJ. FINDE20"></label><label>Llamado a la acción<input id="promotionCta" type="text" placeholder="Escríbenos para reservar"></label></div></div><div><label>Imagen opcional<select id="promotionImage"><option value="">Sin imagen</option></select></label><div class="form-two-columns"><label>Desde<input id="promotionStart" type="date"></label><label>Hasta<input id="promotionEnd" type="date"></label></div><label class="check-row"><input id="promotionActive" type="checkbox" checked><span>Promoción activa para la IA</span></label><div class="form-actions"><button type="button" class="secondary-button" id="cancelPromotion">Cancelar</button><button class="primary-button" type="submit">Guardar promoción</button></div></div></div></form>
+        </div>
+        <div class="promotion-grid" id="promotionGrid"><div class="empty-wide">Crea tu primera promoción para verla aquí.</div></div>
+      </section>
+
+      <section class="view" id="view-media">
+        <div class="content-heading"><div><p class="eyebrow">RECURSOS DEL NEGOCIO</p><h2>Biblioteca de imágenes y archivos</h2><p>Sube recursos que quieras compartir: el asistente puede enviarlos cuando se los soliciten. Usa nombres descriptivos.</p></div></div>
+        <div class="knowledge-section">
+          <div class="knowledge-heading"><div><p class="section-label">CONOCIMIENTO DEL NEGOCIO</p><h3>Servicios e información para la IA</h3><p>Describe lo que ofreces, precios y condiciones para que el asistente pueda responder.</p></div><button type="button" class="secondary-button" id="newKnowledgeButton">+ Añadir información</button></div>
+          <form id="knowledgeForm" class="knowledge-form" hidden><input type="hidden" id="knowledgeId"><label>Título del servicio o tema<input id="knowledgeTitle" type="text" maxlength="120" placeholder="Ej. Clases de preparación" required></label><label>Información para la IA<textarea id="knowledgeContent" rows="5" maxlength="3000" placeholder="Describe el servicio, sus precios, horarios y condiciones, si corresponden." required></textarea></label><label class="knowledge-check"><input id="knowledgeActive" type="checkbox" checked> Usar esta información en las respuestas</label><div class="knowledge-actions"><small>Hasta 20 textos activos y 12 000 caracteres activos en total.</small><div><button type="button" class="secondary-button" id="knowledgeCancel">Cancelar</button><button type="submit" class="primary-button">Guardar información</button></div></div></form>
+          <div class="knowledge-list" id="knowledgeList"><p class="admin-empty">Aún no hay servicios o información adicional.</p></div>
+        </div>
+        <div class="media-layout">
+          <form class="upload-card" id="uploadForm">
+            <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf,text/plain,.doc,.docx,.xls,.xlsx,.ppt,.pptx" hidden>
+            <div class="upload-icon">↥</div><h3>Suelta un archivo aquí</h3><p>o selecciona una imagen, PDF, documento o hoja de cálculo.</p><button class="secondary-button" id="chooseFileButton" type="button">Elegir archivo</button><small>Máximo 10 MB. Las imágenes y páginas escaneadas se envían al proveedor de IA configurado para analizarlas.</small>
+          </form>
+          <div class="media-library"><div class="library-header"><h3>Archivos recientes</h3><span id="mediaCount">0 archivos</span></div><div class="media-grid" id="mediaGrid"><div class="empty-wide">Tu biblioteca está vacía.</div></div></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-admin">
+        <div class="content-heading admin-heading"><div><p class="eyebrow">TU ESPACIO DE TRABAJO</p><h2>Asistente de administración</h2><p>Consulta conversaciones guardadas y prepara mensajes para tus clientes.</p></div><span class="admin-private-badge">Solo en este equipo</span></div>
+        <div class="admin-layout">
+          <section class="admin-chat-card" aria-label="Chat con el asistente de administración">
+            <div class="admin-chat-header"><div class="admin-spark" aria-hidden="true"><img src="whatsnova-mark.svg" alt="" width="28" height="28"></div><div><h3>Asistente WhatsNova</h3><p>Te ayudo a encontrar y contactar personas.</p></div></div>
+            <div class="admin-thread" id="adminThread" aria-live="polite"></div>
+            <div class="admin-suggestions" aria-label="Consultas sugeridas">
+              <button type="button" data-admin-example="Revisa todos los chats y dime quiénes preguntaron por promociones">¿Quiénes preguntaron por promociones?</button>
+              <button type="button" data-admin-example="¿Cuántas conversaciones y mensajes tengo?">Ver cifras del negocio</button>
+            </div>
+            <form id="adminChatForm" class="admin-chat-form"><label class="sr-only" for="adminInput">Escribe una consulta al asistente</label><textarea id="adminInput" rows="2" maxlength="4000" placeholder="Por ejemplo: busca a quienes preguntaron por promociones…"></textarea><button class="primary-button" id="adminAskButton" type="submit">Consultar <span aria-hidden="true">↗</span></button></form>
+            <p class="admin-chat-note">Busca solo en el historial local guardado por WhatsNova.</p>
+          </section>
+          <aside class="admin-audience-card" aria-label="Destinatarios y borrador">
+            <div class="admin-card-heading"><p class="section-label">AUDIENCIA</p><h3>Personas encontradas</h3><p id="adminSearchSummary">Haz una búsqueda para ver coincidencias.</p></div>
+            <div class="admin-target-list" id="adminTargetList"><p class="admin-empty">Aquí aparecerán los contactos y el mensaje que coincidió.</p></div>
+            <div class="admin-draft-block"><div class="admin-draft-title"><h3>Mensaje para enviar</h3><span id="adminSelectedCount">0 seleccionados</span></div><label class="sr-only" for="adminDraft">Borrador del mensaje</label><textarea id="adminDraft" rows="5" maxlength="4000" placeholder="Escribe el mensaje o pídele al asistente que lo prepare."></textarea><p>Hasta 20 personas por envío. Revisa la selección antes de continuar.</p><button type="button" class="primary-button admin-review-button" id="adminReviewButton" disabled>Revisar envío</button><p class="admin-job-status" id="adminJobStatus" role="status" aria-live="polite"></p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-users">
+        <div class="content-heading">
+          <div>
+            <p class="eyebrow">CONTROL DE ACCESO</p>
+            <h2>Usuarios, roles y auditoría</h2>
+            <p>Administra quién puede ingresar, qué permisos tiene y revisa las acciones sensibles realizadas en el panel.</p>
+          </div>
+        </div>
+        <div class="users-layout">
+          <article class="form-card">
+            <p class="section-label">NUEVO USUARIO</p>
+            <form id="createUserForm" class="users-form">
+              <label>Usuario
+                <input id="newUserUsername" type="text" required minlength="3" maxlength="40" placeholder="ej. ana.ventas">
+              </label>
+              <label>Nombre visible
+                <input id="newUserDisplayName" type="text" maxlength="80" placeholder="Ana Pérez">
+              </label>
+              <label>Contraseña temporal
+                <input id="newUserPassword" type="password" required minlength="8" maxlength="128" placeholder="Mínimo 8 caracteres">
+              </label>
+              <label>Rol
+                <select id="newUserRole">
+                  <option value="agent">Agente (bandeja y CRM)</option>
+                  <option value="viewer">Solo lectura</option>
+                  <option value="admin">Administrador (control total)</option>
+                </select>
+              </label>
+              <button type="submit" class="primary-button">Crear usuario</button>
+            </form>
+          </article>
+          <article class="form-card">
+            <p class="section-label">USUARIOS REGISTRADOS</p>
+            <div id="usersList" class="users-list"><p class="admin-empty">Cargando usuarios…</p></div>
+          </article>
+        </div>
+        <article class="form-card audit-card">
+          <p class="section-label">REGISTRO DE AUDITORÍA RECIENTE</p>
+          <div id="auditLogList" class="audit-list"><p class="admin-empty">Sin eventos todavía.</p></div>
+        </article>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="content-heading">
+          <div>
+            <p class="eyebrow">AUTOMATIZACIÓN</p>
+            <h2>Asistente de WhatsApp e IA</h2>
+            <p>Elige tu motor de inteligencia artificial y revisa el estado de la conexión.</p>
+          </div>
+          <button class="secondary-button" id="testAiButton">🧪 Probar respuesta</button>
+        </div>
+
+        <div class="settings-layout">
+          <!-- Tarjeta de Estado de WhatsApp -->
+          <article class="form-card connection-card">
+            <p class="section-label">ESTADO DE WHATSAPP</p>
+            <div class="connection-visual">
+              <div class="connection-ring"><span id="connectionIcon">◌</span></div>
+              <h3 id="whatsappStatusTitle">Comprobando sesión</h3>
+              <p id="whatsappStatusText">Un momento…</p>
+              <button type="button" class="secondary-button btn-sm" id="btnReconnectWhatsApp" style="display:none; margin: 12px auto 0;">Reintentar conexión</button>
+              <button type="button" class="primary-button btn-sm" id="btnViewQrFromCard" style="display:none; margin: 12px auto 0;">📱 Ver código QR</button>
+              <img id="qrImage" alt="Código QR de WhatsApp" hidden>
+            </div>
+          </article>
+
+          <!-- Tarjeta de Configuración de IA -->
+          <form class="form-card ai-settings" id="configForm">
+            <p class="section-label">CONFIGURACIÓN DEL ASISTENTE</p>
+            
+            <label class="toggle-setting">
+              <span>
+                <strong>Respuestas automáticas</strong>
+                <small>El bot responde mensajes individuales de WhatsApp con IA.</small>
+              </span>
+              <input id="aiEnabledToggle" type="checkbox">
+              <i></i>
+            </label>
+
+            <!-- Selector de Proveedor / Modo de IA -->
+            <div class="provider-switch-block">
+              <span class="provider-switch-label">Proveedor de Inteligencia Artificial:</span>
+              <div class="provider-pill-selector">
+                <label class="provider-radio-card" id="cardProviderCodex">
+                  <input type="radio" name="aiProviderRadio" value="oauth-proxy" checked>
+                  <span class="radio-body">
+                    <strong>ChatGPT Codex</strong>
+                    <small>Cuenta ChatGPT (OAuth)</small>
+                  </span>
+                </label>
+                <label class="provider-radio-card" id="cardProviderApiKey">
+                  <input type="radio" name="aiProviderRadio" value="openai-api">
+                  <span class="radio-body">
+                    <strong>OpenAI API Key</strong>
+                    <small>gpt-4o-mini / gpt-4o directo</small>
+                  </span>
+                </label>
+                <label class="provider-radio-card" id="cardProviderOpenClaw">
+                  <input type="radio" name="aiProviderRadio" value="openclaw">
+                  <span class="radio-body">
+                    <strong>Gateway OpenClaw</strong>
+                    <small>Local :18789</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Campo de API Key (visible si se selecciona openai-api) -->
+            <div class="form-group-dynamic" id="apiKeySection" style="display:none;">
+              <label for="apiKeyInput">
+                Clave API de OpenAI (sk-…):
+                <div class="input-with-action">
+                  <input id="apiKeyInput" type="password" placeholder="sk-proj-… o pega tu API Key">
+                  <button type="button" class="action-icon-btn" id="btnToggleApiKeyEye" title="Mostrar/ocultar clave">👁️</button>
+                </div>
+              </label>
+              <small class="helper-text-clean" id="apiKeyStatusHint">No requiere suscripción ChatGPT Plus. Usa saldo prepagado de platform.openai.com.</small>
+            </div>
+
+            <label>Modelo
+              <select id="modelSelect">
+                <option value="">Cargando modelos…</option>
+              </select>
+            </label>
+            <small class="helper-text-clean" id="modelStatus" aria-live="polite"></small>
+            <button type="button" class="text-button" id="refreshModelsButton">🔄 Actualizar modelos disponibles</button>
+
+            <label>Instrucción principal (System Prompt)
+              <textarea id="systemPrompt" rows="4" placeholder="Cómo debe hablar, tono y límites del asistente."></textarea>
+            </label>
+
+            <label>Prefijo de respuesta
+              <input id="autoReplyPrefix" type="text" placeholder="🤖 ">
+            </label>
+
+            <div class="call-settings-block">
+              <p class="section-label">LLAMADAS ENTRANTES</p>
+              <label class="toggle-setting">
+                <span>
+                  <strong>Rechazar llamadas automáticamente</strong>
+                  <small>Corta las llamadas de voz y video entrantes de WhatsApp.</small>
+                </span>
+                <input id="autoRejectCallsToggle" type="checkbox">
+                <i></i>
+              </label>
+              <label class="toggle-setting">
+                <span>
+                  <strong>Responder con mensaje ante llamadas</strong>
+                  <small>Envía un texto automático a quien te llame.</small>
+                </span>
+                <input id="autoReplyOnCallToggle" type="checkbox">
+                <i></i>
+              </label>
+              <label>Mensaje automático por llamada
+                <textarea id="callReplyMessage" rows="2" maxlength="1000" placeholder="Hola, por el momento no puedo atender llamadas. Escríbeme por aquí y te respondo enseguida."></textarea>
+              </label>
+            </div>
+
+            <div class="form-footer">
+              <span id="aiTestResult">La IA combina la ficha del negocio, promociones y el prompt.</span>
+              <button class="primary-button" type="submit">Guardar configuración</button>
+            </div>
+          </form>
+
+          <!-- Tarjeta de Cuenta OAuth (Codex / OpenClaw) -->
+          <article class="form-card oauth-card" id="oauthSectionCard">
+            <p class="section-label">CUENTA CHATGPT (OAUTH)</p>
+            <div class="oauth-person">
+              <div class="contact-avatar">AI</div>
+              <div>
+                <strong id="accountEmail">Verificando…</strong>
+                <p id="gatewayText">Proxy OAuth de Codex</p>
+              </div>
+            </div>
+            <div class="oauth-actions">
+              <button type="button" class="secondary-button" id="btnOpenAiLogin">Renovar sesión local</button>
+              
+            </div>
+            <p class="card-hint">
+              Se usa automáticamente la sesión local de Codex si está disponible. Si falta o ha caducado, puedes renovarla con el botón. La sesión de ChatGPT para escritorio no siempre se comparte con Codex.
+            </p>
+          </article>
+        </div>
+      </section>
+      <footer class="app-footer" aria-label="Créditos de desarrollo">
+        <span>Desarrollado por <a href="https://www.linkedin.com/in/robertabantomercado/" target="_blank" rel="noopener noreferrer">Robert Abanto</a></span>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="mailto:robertabmerc@gmail.com">robertabmerc@gmail.com</a>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal Interactivo de Código QR -->
+  <div class="modal-backdrop" id="qrModal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>📱 Vincular WhatsApp</h3>
+          <p>Escanea el código QR con tu aplicación de WhatsApp</p>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseQrModal">×</button>
+      </div>
+      <div class="modal-body text-center">
+        <div class="modal-qr-frame">
+          <img id="modalQrImage" src="" alt="Código QR de WhatsApp" style="display:none;">
+          <div id="modalQrLoading" class="modal-qr-loading">Cargando código QR…</div>
+        </div>
+        <ol class="qr-steps-list">
+          <li>Abre <strong>WhatsApp</strong> en tu teléfono celular.</li>
+          <li>Toca el menú <strong>(⋮ o Configuración)</strong> y selecciona <strong>Dispositivos vinculados</strong>.</li>
+          <li>Toca en <strong>Vincular un dispositivo</strong> y apunta tu cámara a este código.</li>
+        </ol>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="secondary-button" id="btnRefreshQrModal">↻ Actualizar QR</button>
+        <button type="button" class="primary-button" id="btnDoneQrModal">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Selector de Recursos para Adjuntar al Chat -->
+  <div class="modal-backdrop" id="mediaPickerModal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>📎 Compartir recurso en WhatsApp</h3>
+          <p>Selecciona un archivo de tu biblioteca para compartir la información en este chat</p>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseMediaPicker">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="picker-asset-list" id="pickerAssetList">
+          <p class="empty-wide">Cargando archivos…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="analysisDialog" class="analysis-dialog" aria-labelledby="analysisTitle">
+    <form id="analysisForm"><p class="section-label">TEXTO DEL ARCHIVO</p><h2 id="analysisTitle">Revisar análisis</h2><p id="analysisNote" class="analysis-note"></p><label for="analysisText">Texto reconocido o descripción</label><textarea id="analysisText" rows="12" maxlength="100000" placeholder="Agrega o corrige aquí la información del archivo."></textarea><label class="knowledge-check"><input id="analysisEnabled" type="checkbox"> Usar este texto en las respuestas de la IA</label><p class="analysis-note">La IA consulta fragmentos relacionados con cada pregunta. Revisa precios, fechas y condiciones: el análisis automático puede equivocarse.</p><div class="form-actions"><button type="button" class="secondary-button" id="analysisCancel">Cancelar</button><button type="submit" class="primary-button">Guardar texto</button></div></form>
+  </dialog>
+  <dialog id="adminReviewDialog" class="admin-review-dialog" aria-labelledby="adminReviewTitle">
+    <div class="admin-review-inner"><p class="section-label">ÚLTIMO PASO</p><h2 id="adminReviewTitle">Revisa antes de enviar</h2><p id="adminReviewCount"></p><div class="admin-review-label">Destinatarios</div><ul id="adminReviewRecipients" class="admin-review-recipients"></ul><div class="admin-review-label">Mensaje</div><div id="adminReviewMessage" class="admin-review-message"></div><p class="admin-review-note">Se enviará por WhatsApp desde tu cuenta. Los resultados no confirmados deben revisarse antes de reintentar.</p><div class="form-actions"><button type="button" class="secondary-button" id="adminCancelSend">Volver</button><button type="button" class="primary-button" id="adminConfirmSend">Confirmar y enviar</button></div></div>
+  </dialog>
+  <dialog id="contactNameDialog" class="contact-name-dialog" aria-labelledby="contactNameTitle">
+    <form id="contactNameForm">
+      <h3 id="contactNameTitle">Editar nombre del contacto</h3>
+      <p>El nombre que guardes tendrá prioridad sobre el nombre de WhatsApp.</p>
+      <label for="contactNameInput">Nombre</label>
+      <input id="contactNameInput" name="name" maxlength="120" autocomplete="off" placeholder="Nombre del contacto">
+      <small>Deja el campo vacío si prefieres no guardar un nombre.</small>
+      <div class="form-actions">
+        <button type="button" class="secondary-button" id="cancelContactName">Cancelar</button>
+        <button type="submit" class="primary-button">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="imageViewerDialog" class="image-viewer-dialog" aria-labelledby="imageViewerTitle">
+    <div class="image-viewer-inner">
+      <div class="image-viewer-header">
+        <span id="imageViewerTitle">Imagen recibida</span>
+        <div class="image-viewer-actions">
+          <a id="imageViewerDownload" class="secondary-button btn-sm" download="imagen.jpg" href="#">Descargar</a>
+          <button type="button" class="modal-close" id="imageViewerClose" aria-label="Cerrar imagen">×</button>
+        </div>
+      </div>
+      <div class="image-viewer-stage">
+        <img id="imageViewerImg" src="" alt="Vista ampliada">
+      </div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

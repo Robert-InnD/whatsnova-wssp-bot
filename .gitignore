@@ -1,0 +1,8 @@
+sessions/
+qr/
+node_modules/
+config.json
+.env
+.env.*
+data/
+

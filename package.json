@@ -1,0 +1,25 @@
+{
+    "name": "wssp-bot",
+    "version": "1.0.0",
+    "description": "WhatsApp Bot con WPPConnect + Codex proxy",
+    "main": "index.js",
+    "scripts": {
+        "test": "npm run check && node --test test/*.test.js",
+        "check": "node --check index.js && node --check launch.js && node --check bot/whatsapp.js && node --check bot/messageHandler.js && node --check bot/callHandler.js && node --check bot/inboundMedia.js && node --check bot/mediaService.js && node --check bot/adminService.js && node --check bot/mediaAnalysis.js && node --check bot/aiService.js && node --check bot/chatHistory.js && node --check bot/auth.js && node --check bot/config.js && node --check bot/codexAuth.js && node --check bot/oauthProxy.js && node --check bot/openclaw.js && node --check routes/server.js && node --check public/app.js",
+        "start": "node launch.js",
+        "bot": "node index.js",
+        "reset": "node scripts/reset-local.js"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "dependencies": {
+        "@wppconnect-team/wppconnect": "^2.4.8",
+        "express": "^5.3.0",
+        "multer": "^2.5.0",
+        "pdf-parse": "^2.4.5",
+        "qrcode": "^1.5.4",
+        "sharp": "^0.35.5"
+    }
+}
