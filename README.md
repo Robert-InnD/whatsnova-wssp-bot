@@ -33,9 +33,9 @@ Después puedes dictar un mensaje o redactarlo en el panel. Selecciona hasta 20 
 
 ## Sesión de IA
 
-El modo Codex busca una sesión local ya iniciada y la utiliza automáticamente. La sesión de la aplicación ChatGPT de escritorio no siempre proporciona una credencial accesible a Codex; si no existe una sesión de Codex válida, hay que iniciarla o renovarla. La detección local no garantiza que un modelo esté disponible: compruébalo con **Probar respuesta**.
+El modo Codex busca una sesión local ya iniciada y la utiliza automáticamente. La sesión de la aplicación ChatGPT de escritorio no siempre proporciona una credencial accesible a Codex; si no existe una sesión de Codex válida, hay que iniciarla o renovarla. La detección local no garantiza que un modelo esté disponible: compruébalo con **Probar respuesta**. Como alternativa se puede configurar una **clave API de OpenAI** o **OpenClaw**.
 
-El proxy integrado usa el componente `packages/openai-oauth/dist` del proyecto vecino `00000000 Proyecto Escaner de Cartillas Nobel`, o la ruta indicada por `OAUTH_PROXY_ROOT`. Usa una copia temporal del token de acceso, sin el token de renovación, y no escribe en la sesión compartida de Codex. Si la sesión caduca, renuévala desde Codex; el bot intentará iniciar de nuevo el proxy al probar o usar la IA. Como alternativa se puede configurar una clave API o OpenClaw.
+Para usar el proxy OAuth integrado de forma independiente, clona el componente complementario [whatsnova-openai-oauth](https://github.com/Robert-InnD/whatsnova-openai-oauth) junto a esta carpeta (o define la variable de entorno `OAUTH_PROXY_ROOT`).
 
 El panel escucha solo en `127.0.0.1`. No expongas los puertos locales con túneles ni los publiques en Internet. Las sesiones de WhatsApp, los datos y la configuración están en carpetas locales excluidas por `.gitignore`.
 

@@ -4,14 +4,15 @@ const path = require('path');
 const crypto = require('crypto');
 const { pathToFileURL } = require('url');
 
-const REFERENCE_ROOT = process.env.OAUTH_PROXY_ROOT || path.resolve(
-  __dirname,
-  '..',
-  '..',
-  '..',
-  '00000000 Proyecto Escaner de Cartillas Nobel'
-);
-const PROXY_MODULE = path.join(REFERENCE_ROOT, 'packages', 'openai-oauth', 'dist', 'index.js');
+function resolveProxyModule() {
+  const candidates = [
+    process.env.OAUTH_PROXY_ROOT && path.join(process.env.OAUTH_PROXY_ROOT, 'dist', 'index.js'),
+    process.env.OAUTH_PROXY_ROOT && path.join(process.env.OAUTH_PROXY_ROOT, 'packages', 'openai-oauth', 'dist', 'index.js'),
+    path.resolve(__dirname, '..', '..', 'whatsnova-openai-oauth', 'dist', 'index.js')
+  ].filter(Boolean);
+  return candidates.find(candidate => fs.existsSync(candidate)) || candidates[0];
+}
+const PROXY_MODULE = resolveProxyModule();
 
 let runningProxy = null;
 let startingProxy = null;
