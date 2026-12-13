@@ -8,7 +8,7 @@ function resolveProxyModule() {
   const candidates = [
     process.env.OAUTH_PROXY_ROOT && path.join(process.env.OAUTH_PROXY_ROOT, 'dist', 'index.js'),
     process.env.OAUTH_PROXY_ROOT && path.join(process.env.OAUTH_PROXY_ROOT, 'packages', 'openai-oauth', 'dist', 'index.js'),
-    path.resolve(__dirname, '..', '..', 'whatsnova-openai-oauth', 'dist', 'index.js')
+    path.resolve(__dirname, '..', '..', 'openai-oauth-proxy', 'dist', 'index.js')
   ].filter(Boolean);
   return candidates.find(candidate => fs.existsSync(candidate)) || candidates[0];
 }

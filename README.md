@@ -1,44 +1,95 @@
-# WhatsNova · Bot de WhatsApp con panel local
+<div align="center">
 
-Aplicación local que conecta WhatsApp Web mediante WPPConnect, guarda el historial en SQLite y puede responder con un proveedor de IA. Incluye panel para conversaciones, datos del negocio, promociones y archivos.
+<img src="public/whatsnova-mark.svg" alt="WhatsNova Logo" width="72" height="72" />
 
-## Inicio
+# WhatsNova · Bot de WhatsApp & CRM Local con IA
 
-1. Ejecuta `start.bat` en Windows o `npm start` desde esta carpeta.
-2. Abre [el panel local](http://127.0.0.1:3000) si no se abre automáticamente. El panel aparece mientras WhatsApp inicia.
-3. Si WhatsApp lo solicita, escanea el QR desde la aplicación de WhatsApp en tu teléfono.
-4. En Asistente, revisa la configuración y usa **Probar respuesta**. Activa las respuestas automáticas solo cuando estés listo.
+**Automatización inteligente de WhatsApp Web, CRM en tiempo real, multimedia, llamadas y control por roles desde tu propio equipo.**
 
-## Nombres de contactos
+![Node.js](https://img.shields.io/badge/Node.js-22.5%2B-339933?style=flat-square&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5.x-000000?style=flat-square&logo=express&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-Local-003B57?style=flat-square&logo=sqlite&logoColor=white)
+![WPPConnect](https://img.shields.io/badge/WhatsApp-WPPConnect-25D366?style=flat-square&logo=whatsapp&logoColor=white)
+![License](https://img.shields.io/badge/License-ISC-6751f4?style=flat-square)
 
-El panel identifica cada conversación por su número o identificador de WhatsApp. Cuando está disponible, guarda el nombre de la agenda o perfil recibido junto al mensaje. También reconoce presentaciones breves como «Me llamo Ana» o «Mi nombre es Ana María». El nombre se usa como referencia para la IA y se puede modificar desde **Editar nombre** en la conversación; las ediciones manuales prevalecen sobre las detecciones automáticas. Un nombre de perfil puede ser un apodo y no siempre estará disponible. Si el nombre es desconocido, el asistente puede preguntarlo sin dejar de atender la consulta.
+[📘 Guía de Instalación](GUIA_INSTALACION.md) · [🔌 Proxy OAuth Independiente](https://github.com/Robert-InnD/openai-oauth-proxy) · [💼 LinkedIn](https://www.linkedin.com/in/robertabantomercado/) · [▶️ YouTube](https://www.youtube.com/@Robert-InnD)
 
-## Fotos y documentos
+</div>
 
-Sube a Biblioteca los archivos que quieras compartir y usa nombres descriptivos, por ejemplo `Carta de servicios.pdf` o `Foto del local.jpg`. Con respuestas automáticas activadas, el bot intenta enviar un archivo cuando el cliente lo pide por su nombre o solicita un tipo de archivo que tiene una sola coincidencia. Si hay varias opciones, pregunta cuál desea; si no encuentra una coincidencia, lo indica. El reconocimiento usa el nombre y tipo del archivo, no lee su contenido.
+---
 
-También puedes abrir una conversación, pulsar el clip y seleccionar un archivo de la biblioteca. Se adjunta el archivo real al mensaje; el texto que escribas se envía como descripción opcional.
+## ✨ ¿Qué es WhatsNova?
 
-El bot espera 4 segundos después del último mensaje para agrupar los mensajes consecutivos de cada contacto (hasta 12 segundos desde el primero). Después responde con el contexto conjunto. Al enviar un archivo, lo presenta primero y añade un mensaje complementario al finalizar.
+**WhatsNova** conecta **WhatsApp Web** con un **panel CRM local** y un **motor de Inteligencia Artificial** (OpenAI API Key, ChatGPT Codex OAuth o OpenClaw Gateway), manteniendo tus conversaciones, archivos y credenciales **100 % en tu propio equipo** mediante SQLite.
 
-En Biblioteca también puedes escribir textos sobre servicios, precios y condiciones. Se incluyen los textos activos en las respuestas. Al subir una imagen o PDF, WhatsNova intenta guardar el texto detectado; puedes revisarlo, corregirlo o desactivar su uso. Los archivos subidos antes de esta función pueden analizarse con el botón **Analizar**. Para responder, la IA recibe algunos fragmentos relevantes, no necesariamente todo el contenido de todos los archivos.
+---
 
-Los PDF se procesan localmente para extraer texto de hasta 20 páginas. Las imágenes y hasta 5 páginas de PDF con poco texto se envían al proveedor de IA configurado para su interpretación. La extracción puede contener errores; revisa especialmente precios y fechas. Si la IA no admite imágenes o falla, el panel lo indica y permite reintentar o agregar el texto manualmente.
+## 📸 Capturas de pantalla
 
-## Asistente de administración
+### 🏠 Panel Principal de Inicio y Conexiones
+Verifica de un vistazo el estado de **WhatsApp Web** e **IA ChatGPT**, escanea el QR y alterna entre **Modo IA Chat BOT** y **Modo CRM**.
 
-En **Asistente admin** puedes pedir, por ejemplo, «¿Quiénes preguntaron por promociones?» y revisar los fragmentos encontrados. Busca palabras en los mensajes recibidos que WhatsNova tiene guardados; no importa conversaciones anteriores a su instalación y conserva hasta 1000 mensajes por contacto. Las coincidencias pueden incluir menciones que no sean preguntas y omitir expresiones distintas.
+![Panel de Inicio y Conexiones](docs/screenshots/home.png)
 
-Después puedes dictar un mensaje o redactarlo en el panel. Selecciona hasta 20 destinatarios, revisa los nombres y el texto, y confirma el envío. WhatsNova registra los resultados; un envío no confirmado debe revisarse en WhatsApp antes de reintentarlo. El asistente no envía mensajes al buscar ni al preparar un borrador.
+### 💬 Bandeja CRM amplia (estilo WhatsApp Web)
+Conversaciones a pantalla completa con etiquetas de estado (*Nuevo*, *En seguimiento*, *Cerrado*), pausa de IA por contacto, respuestas rápidas, notas de voz, documentos, stickers e imágenes con visor ampliado.
 
-## Sesión de IA
+![Bandeja CRM de WhatsNova](docs/screenshots/inbox.png)
 
-El modo Codex busca una sesión local ya iniciada y la utiliza automáticamente. La sesión de la aplicación ChatGPT de escritorio no siempre proporciona una credencial accesible a Codex; si no existe una sesión de Codex válida, hay que iniciarla o renovarla. La detección local no garantiza que un modelo esté disponible: compruébalo con **Probar respuesta**. Como alternativa se puede configurar una **clave API de OpenAI** o **OpenClaw**.
+### ⚙️ Automatización, Proveedores IA y Llamadas
+Configura el proveedor de IA, modelo, prompt del sistema, rechazo automático de llamadas entrantes y respuesta automática por texto.
 
-Para usar el proxy OAuth integrado de forma independiente, clona el componente complementario [whatsnova-openai-oauth](https://github.com/Robert-InnD/whatsnova-openai-oauth) junto a esta carpeta (o define la variable de entorno `OAUTH_PROXY_ROOT`).
+![Configuración y Llamadas](docs/screenshots/settings.png)
 
-El panel escucha solo en `127.0.0.1`. No expongas los puertos locales con túneles ni los publiques en Internet. Las sesiones de WhatsApp, los datos y la configuración están en carpetas locales excluidas por `.gitignore`.
+---
 
-## Comprobaciones
+## 🚀 Características principales
 
-`npm test` revisa la sintaxis y ejecuta pruebas locales del procesamiento de mensajes y del aislamiento de credenciales. No sustituye una prueba real de WhatsApp ni de la IA.
+- 🔌 **Centro de Conexiones:** verificación en vivo de WhatsApp Web (con modal QR) e IA desde la pantalla de inicio.
+- 🤖 **Dos Modos de Operación:**
+  - **Modo IA Chat BOT:** responde automáticamente usando la ficha del negocio, promociones activas, textos de conocimiento y archivos analizados (PDF e imágenes).
+  - **Modo CRM:** pausa las respuestas automáticas globales para atención manual del equipo.
+- ✋ **Control Manual por Contacto:** pausa o reanuda la IA en chats específicos sin afectar al resto de clientes.
+- 🖼️ **Multimedia Entrante Completa:** descarga local segura de **imágenes** (con visor modal), **stickers**, **notas de voz / audios**, **videos** y **documentos** directamente en la burbuja del chat.
+- 📞 **Gestión de Llamadas Entrantes:** detección de llamadas de voz y videollamadas con registro en el CRM, rechazo automático opcional y respuesta automática configurable.
+- 📚 **Biblioteca y Conocimiento:** comparte archivos reales (PDF, imágenes, documentos) por pedido del cliente o manualmente desde el panel.
+- 🧠 **Asistente Admin Privado:** búsqueda en historial local y envíos por lotes revisados con confirmación humana (máx. 20 destinatarios).
+- 🔐 **Seguridad y Roles (RBAC):** autenticación local con `scrypt`, bloqueo por intentos fallidos, roles (`admin`, `agent`, `viewer`), registro de auditoría y exportación de respaldo en JSON.
+
+---
+
+## ⚡ Inicio rápido
+
+```bash
+# 1. Clonar e instalar
+git clone https://github.com/Robert-InnD/whatsnova-wssp-bot.git
+cd whatsnova-wssp-bot
+npm install
+
+# 2. Iniciar en local (o doble clic en start.bat en Windows)
+npm start
+```
+
+Abre **http://127.0.0.1:3000/**, crea tu usuario **Administrador** inicial y vincula tu WhatsApp escaneando el código QR.
+
+> 📖 Revisa la **[Guía de Instalación completa](GUIA_INSTALACION.md)** para requisitos, actualización de **WPPConnect**, configuración del componente auxiliar independiente **[openai-oauth-proxy](https://github.com/Robert-InnD/openai-oauth-proxy)** y reinicio de datos locales (`npm run reset`).
+
+---
+
+## 🧪 Comprobaciones
+
+```bash
+npm test
+```
+
+Ejecuta verificación de sintaxis (`npm run check`) y las pruebas locales de mensajería, multimedia, llamadas, base de conocimiento, roles y aislamiento de credenciales.
+
+---
+
+## 👨‍💻 Autor y Redes
+
+Desarrollado por **Robert Francisco Abanto Mercado**
+
+- 💼 **LinkedIn:** [Robert Francisco Abanto Mercado](https://www.linkedin.com/in/robertabantomercado/)
+- ▶️ **YouTube:** [Robert InnD](https://www.youtube.com/@Robert-InnD)
+- 📧 **Contacto:** robertabmerc@gmail.com

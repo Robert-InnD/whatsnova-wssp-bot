@@ -42,10 +42,10 @@ npm install @wppconnect-team/wppconnect@latest
 npm outdated
 ```
 
-> **Nota sobre el modo ChatGPT Codex (`oauth-proxy`, opcional):** si quieres usar el proxy OAuth integrado en lugar de una **OpenAI API Key**, clona también el repositorio complementario [whatsnova-openai-oauth](https://github.com/Robert-InnD/whatsnova-openai-oauth) en la misma carpeta padre que `whatsnova-wssp-bot` (o indica su ruta en la variable de entorno `OAUTH_PROXY_ROOT`) e instala sus dependencias:
+> **Nota sobre el modo ChatGPT Codex (`oauth-proxy`, opcional):** si quieres usar el proxy OAuth integrado en lugar de una **OpenAI API Key**, clona también el repositorio complementario [openai-oauth-proxy](https://github.com/Robert-InnD/openai-oauth-proxy) en la misma carpeta padre que `whatsnova-wssp-bot` (o indica su ruta en la variable de entorno `OAUTH_PROXY_ROOT`) e instala sus dependencias:
 > ```bash
-> git clone https://github.com/Robert-InnD/whatsnova-openai-oauth.git
-> cd whatsnova-openai-oauth
+> git clone https://github.com/Robert-InnD/openai-oauth-proxy.git
+> cd openai-oauth-proxy
 > npm install --omit=dev --legacy-peer-deps
 > ```
 > Si usas **OpenAI API Key** o **Modo CRM**, no necesitas ese repositorio adicional.
