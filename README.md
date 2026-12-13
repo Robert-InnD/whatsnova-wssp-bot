@@ -36,6 +36,11 @@ Conversaciones a pantalla completa con etiquetas de estado (*Nuevo*, *En seguimi
 
 ![Bandeja CRM de WhatsNova](docs/screenshots/inbox.png)
 
+### 📚 Biblioteca y Conocimiento del Negocio
+Sube catálogos en PDF, imágenes y textos de precios o condiciones para que la IA los analice, responda con precisión y envíe archivos reales cuando el cliente los solicite.
+
+![Biblioteca de WhatsNova](docs/screenshots/library.png)
+
 ### ⚙️ Automatización, Proveedores IA y Llamadas
 Configura el proveedor de IA, modelo, prompt del sistema, rechazo automático de llamadas entrantes y respuesta automática por texto.
 
@@ -127,6 +132,11 @@ Check **WhatsApp Web** and **ChatGPT AI** connection status at a glance, scan th
 Full-width conversation workspace with contact status tags (*New*, *Follow-up*, *Closed*), per-contact AI pause, quick replies, voice note player, document downloads, stickers, and image lightbox viewer.
 
 ![WhatsNova CRM Inbox](docs/screenshots/inbox-en.png)
+
+### 📚 Media Library & Business Knowledge
+Upload PDF catalogs, images, pricing, and service terms so the AI can analyze them, answer accurately, and send real files upon customer request.
+
+![WhatsNova Library](docs/screenshots/library-en.png)
 
 ### ⚙️ Automation, AI Providers & Incoming Calls
 Configure your AI provider, model, system prompt, automatic rejection of incoming calls, and customizable call auto-reply messages.
