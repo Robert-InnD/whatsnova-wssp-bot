@@ -12,7 +12,7 @@
 ![WPPConnect](https://img.shields.io/badge/WhatsApp-WPPConnect-25D366?style=flat-square&logo=whatsapp&logoColor=white)
 ![License](https://img.shields.io/badge/License-ISC-6751f4?style=flat-square)
 
-[📘 Guía de Instalación](GUIA_INSTALACION.md) · [🔌 Proxy OAuth Independiente](https://github.com/Robert-InnD/openai-oauth-proxy) · [💼 LinkedIn](https://www.linkedin.com/in/robertabantomercado/) · [▶️ YouTube](https://www.youtube.com/@Robert-InnD)
+[📘 Guía de Instalación](GUIA_INSTALACION.md) · [🔌 Proxy OAuth Independiente](https://github.com/Robert-InnD/openai-oauth-proxy) · [🇺🇸 English Version](#-english-version) · [💼 LinkedIn](https://www.linkedin.com/in/robertabantomercado/) · [▶️ YouTube](https://www.youtube.com/@Robert-InnD)
 
 </div>
 
@@ -93,3 +93,95 @@ Desarrollado por **Robert Francisco Abanto Mercado**
 - 💼 **LinkedIn:** [Robert Francisco Abanto Mercado](https://www.linkedin.com/in/robertabantomercado/)
 - ▶️ **YouTube:** [Robert InnD](https://www.youtube.com/@Robert-InnD)
 - 📧 **Contacto:** robertabmerc@gmail.com
+
+---
+
+# 🇺🇸 English Version
+
+<div align="center">
+
+## WhatsNova · AI-Powered Local WhatsApp Bot & CRM
+
+**Smart WhatsApp Web automation, real-time CRM, rich media & call handling, role-based access control, and local AI running on your own machine.**
+
+[📘 Installation Guide (ES)](GUIA_INSTALACION.md) · [🔌 Standalone OAuth Proxy](https://github.com/Robert-InnD/openai-oauth-proxy) · [🇪🇸 Versión en Español](#-qué-es-whatsnova) · [💼 LinkedIn](https://www.linkedin.com/in/robertabantomercado/) · [▶️ YouTube](https://www.youtube.com/@Robert-InnD)
+
+</div>
+
+---
+
+## ✨ What is WhatsNova?
+
+**WhatsNova** connects **WhatsApp Web** with a **local CRM dashboard** and an **AI engine** (OpenAI API Key, ChatGPT Codex OAuth, or OpenClaw Gateway), keeping all your conversations, media files, and credentials **100% local on your machine** using SQLite.
+
+---
+
+## 📸 Screenshots
+
+### 🏠 Home & Connection Hub
+Check **WhatsApp Web** and **ChatGPT AI** connection status at a glance, scan the QR code, and switch between **AI Chat BOT Mode** and **CRM Mode**.
+
+![Home and Connections](docs/screenshots/home-en.png)
+
+### 💬 Wide CRM Inbox (WhatsApp Web-style)
+Full-width conversation workspace with contact status tags (*New*, *Follow-up*, *Closed*), per-contact AI pause, quick replies, voice note player, document downloads, stickers, and image lightbox viewer.
+
+![WhatsNova CRM Inbox](docs/screenshots/inbox-en.png)
+
+### ⚙️ Automation, AI Providers & Incoming Calls
+Configure your AI provider, model, system prompt, automatic rejection of incoming calls, and customizable call auto-reply messages.
+
+![Settings and Calls](docs/screenshots/settings-en.png)
+
+---
+
+## 🚀 Key Features
+
+- 🔌 **Connection Hub:** live status checks for WhatsApp Web (with QR modal) and AI directly from the Home screen.
+- 🤖 **Two Operating Modes:**
+  - **AI Chat BOT Mode:** automatically replies using your business profile, active promotions, knowledge base, and analyzed files (PDFs & images).
+  - **CRM Mode:** pauses global auto-replies for direct human support.
+- ✋ **Per-Contact AI Handoff:** pause or resume AI for individual chats without affecting other customers.
+- 🖼️ **Full Inbound Media Support:** secure local download & inline rendering for **images** (with zoom modal), **stickers**, **voice notes / audio**, **videos**, and **documents**.
+- 📞 **Incoming Call Management:** detects incoming voice and video calls, logs them in the CRM thread, optionally auto-rejects calls, and sends a configurable text reply.
+- 📚 **Media Library & Knowledge Base:** automatically or manually send real files (PDFs, images, documents) from your library.
+- 🧠 **Private Admin Assistant:** local message search and human-reviewed batch messaging (up to 20 recipients).
+- 🔐 **Security & Role-Based Access (RBAC):** local `scrypt` authentication, account lockout protection, roles (`admin`, `agent`, `viewer`), audit log, and JSON backup export.
+
+---
+
+## ⚡ Quick Start
+
+```bash
+# 1. Clone and install
+git clone https://github.com/Robert-InnD/whatsnova-wssp-bot.git
+cd whatsnova-wssp-bot
+npm install
+
+# 2. Start locally (or double-click start.bat on Windows)
+npm start
+```
+
+Open **http://127.0.0.1:3000/**, create your initial **Admin** account, and link WhatsApp by scanning the QR code.
+
+> 📖 For **ChatGPT Codex (`oauth-proxy`)** mode, also clone the standalone companion repo **[openai-oauth-proxy](https://github.com/Robert-InnD/openai-oauth-proxy)** alongside `whatsnova-wssp-bot` (or set `OAUTH_PROXY_ROOT`) and run `npm install --omit=dev --legacy-peer-deps`. If you use an **OpenAI API Key** or **CRM Mode**, you don't need the companion repo.
+
+---
+
+## 🧪 Checks & Tests
+
+```bash
+npm test
+```
+
+Runs syntax verification (`npm run check`) and local unit tests covering message batching, media & sticker handling, call handling, knowledge base, RBAC, and OAuth credential isolation.
+
+---
+
+## 👨‍💻 Author & Links
+
+Developed by **Robert Francisco Abanto Mercado**
+
+- 💼 **LinkedIn:** [Robert Francisco Abanto Mercado](https://www.linkedin.com/in/robertabantomercado/)
+- ▶️ **YouTube:** [Robert InnD](https://www.youtube.com/@Robert-InnD)
+- 📧 **Contact:** robertabmerc@gmail.com
